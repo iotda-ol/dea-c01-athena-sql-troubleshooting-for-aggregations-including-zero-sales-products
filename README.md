@@ -1,0 +1,2 @@
+# dea-c01-athena-sql-troubleshooting-for-aggregations-including-zero-sales-products
+This repository demonstrates how to troubleshoot Amazon Athena SQL queries to ensure correct aggregation results. It focuses on handling date-based filters, grouping logic, and edge cases where products with zero sales must be included in query results, following DEA-C01 query optimization and analytics best practices.
