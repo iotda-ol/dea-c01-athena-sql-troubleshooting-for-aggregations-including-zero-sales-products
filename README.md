@@ -2,6 +2,28 @@
 
 This repository demonstrates how to troubleshoot Amazon Athena SQL queries to ensure correct aggregation results. It focuses on handling date-based filters, grouping logic, and edge cases where products with zero sales must be included in query results, following AWS Certified Data Analytics - Specialty (DEA-C01) exam best practices.
 
+## 🆕 NEW: Maximum Modularization & Reusability
+
+This repository has been completely reorganized for **maximum code reusability and structure**:
+
+- ✅ **Modular Terraform Infrastructure** - 3 reusable modules (S3, Glue, Athena)
+- ✅ **Organized SQL Library** - Templates, examples, and common patterns
+- ✅ **Automation Scripts** - One-command deployment and management
+- ✅ **Comprehensive Documentation** - 12 documentation files with detailed guides
+- ✅ **Backward Compatible** - Legacy structure still supported
+
+**Quick Start with New Features:**
+```bash
+./scripts/deploy.sh        # Deploy with modular infrastructure
+./scripts/upload-data.sh   # Upload sample data
+./scripts/run-query.sh     # Execute queries interactively
+./scripts/cleanup.sh       # Clean up resources
+```
+
+See [MIGRATION.md](MIGRATION.md) for migration guide and [QUICK_REFERENCE.md](QUICK_REFERENCE.md) for quick reference.
+
+---
+
 ## 📋 Table of Contents
 
 - [Overview](#overview)
@@ -87,21 +109,69 @@ GROUP BY product_id, product_name;
 ```
 .
 ├── README.md                           # This file
-├── main.tf                             # Terraform configuration for AWS infrastructure
-├── variables.tf                        # Terraform variables
-├── outputs.tf                          # Terraform outputs
 ├── data/
 │   └── product_sales.csv               # Sample sales data with zero-sale products
-├── queries/
+├── docs/                               # Documentation
+│   ├── dea_c01_best_practices.md       # Comprehensive Athena best practices
+│   ├── expected_outputs.md             # Expected query results
+│   └── sql_evaluation_order.md         # Detailed SQL evaluation order explanation
+├── queries/                            # Legacy queries (for backward compatibility)
 │   ├── 01_incorrect_query.sql          # Demonstrates the common mistake
 │   ├── 02_correct_query.sql            # Fixed version using HAVING clause
 │   ├── 03_alternative_correct_query.sql # Alternative solution using CTE
 │   └── 04_all_products_query.sql       # Query to view all products
-└── docs/
-    ├── dea_c01_best_practices.md       # Comprehensive Athena best practices
-    ├── expected_outputs.md             # Expected query results
-    └── sql_evaluation_order.md         # Detailed SQL evaluation order explanation
+├── sql/                                # NEW: Organized SQL library
+│   ├── README.md                       # SQL library documentation
+│   ├── examples/                       # Example queries (same as queries/ above)
+│   ├── templates/                      # Reusable query templates
+│   │   ├── sales_aggregation_template.sql
+│   │   ├── time_based_analysis_template.sql
+│   │   └── product_ranking_template.sql
+│   └── common/                         # Reusable SQL patterns
+│       ├── functions.sql               # Common functions and patterns
+│       └── aggregation_patterns.sql    # Aggregation best practices
+├── scripts/                            # NEW: Automation scripts
+│   ├── README.md                       # Scripts documentation
+│   ├── deploy.sh                       # Deploy infrastructure
+│   ├── upload-data.sh                  # Upload sample data
+│   ├── run-query.sh                    # Execute queries in Athena
+│   └── cleanup.sh                      # Destroy resources
+├── terraform/                          # NEW: Modular Terraform infrastructure
+│   ├── README.md                       # Terraform documentation
+│   ├── main.tf                         # Legacy monolithic configuration
+│   ├── main-modular.tf                 # NEW: Modular configuration (recommended)
+│   ├── variables.tf                    # Input variables
+│   ├── outputs.tf                      # Legacy outputs
+│   ├── outputs-modular.tf              # NEW: Modular outputs
+│   └── modules/                        # Reusable Terraform modules
+│       ├── s3/                         # S3 bucket module
+│       │   ├── main.tf
+│       │   ├── variables.tf
+│       │   ├── outputs.tf
+│       │   └── README.md
+│       ├── glue/                       # Glue catalog module
+│       │   ├── main.tf
+│       │   ├── variables.tf
+│       │   ├── outputs.tf
+│       │   └── README.md
+│       └── athena/                     # Athena workgroup module
+│           ├── main.tf
+│           ├── variables.tf
+│           ├── outputs.tf
+│           └── README.md
+├── main.tf                             # Root-level Terraform (legacy, will be deprecated)
+├── variables.tf                        # Root-level variables (legacy)
+└── outputs.tf                          # Root-level outputs (legacy)
 ```
+
+### NEW: Enhanced Structure
+
+This repository now features a **highly modular and organized structure**:
+
+- **`terraform/modules/`**: Reusable infrastructure modules for S3, Glue, and Athena
+- **`sql/`**: Organized SQL library with examples, templates, and common patterns
+- **`scripts/`**: Automation scripts for deployment, data upload, and cleanup
+- **Backward compatibility**: Legacy files remain for existing users
 
 ## 📋 Prerequisites
 
@@ -119,23 +189,72 @@ GROUP BY product_id, product_name;
 
 ## 🚀 Quick Start
 
-### 1. Clone the Repository
+### Option A: Using Automation Scripts (Recommended)
+
+The easiest way to get started is using the provided automation scripts:
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/iotda-ol/dea-c01-athena-sql-troubleshooting-for-aggregations-including-zero-sales-products.git
+cd dea-c01-athena-sql-troubleshooting-for-aggregations-including-zero-sales-products
+
+# 2. Deploy infrastructure (uses modular Terraform configuration)
+./scripts/deploy.sh
+
+# 3. Upload sample data
+./scripts/upload-data.sh
+
+# 4. Run example queries
+./scripts/run-query.sh
+
+# 5. When done, clean up resources
+./scripts/cleanup.sh
+```
+
+**Benefits of using scripts**:
+- Automatic validation of prerequisites
+- Choice between legacy and modular infrastructure
+- Guided workflow with prompts
+- Automatic error handling
+- Query execution with formatted results
+
+See [scripts/README.md](scripts/README.md) for detailed script documentation.
+
+### Option B: Manual Deployment (Advanced)
+
+If you prefer manual control:
+
+#### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/iotda-ol/dea-c01-athena-sql-troubleshooting-for-aggregations-including-zero-sales-products.git
 cd dea-c01-athena-sql-troubleshooting-for-aggregations-including-zero-sales-products
 ```
 
-### 2. Deploy Infrastructure
+#### 2. Deploy Infrastructure
+
+**Using Modular Configuration (Recommended)**:
 
 ```bash
-# Initialize Terraform
+cd terraform
+
+# Use modular configuration
+cp main-modular.tf main.tf
+cp outputs-modular.tf outputs.tf
+
+# Initialize and deploy
 terraform init
-
-# Review the execution plan
 terraform plan
+terraform apply
+```
 
-# Deploy resources
+**Using Legacy Configuration**:
+
+```bash
+# Legacy files are already in terraform/ directory
+cd terraform
+terraform init
+terraform plan
 terraform apply
 ```
 
@@ -146,28 +265,50 @@ This will create:
 - Glue table for product_sales
 - Athena workgroup
 
-### 3. Upload Sample Data
+#### 3. Upload Sample Data
 
 ```bash
 # Get the data bucket name from Terraform outputs
+cd terraform
 DATA_BUCKET=$(terraform output -raw data_bucket_name)
 
 # Upload the CSV file
-aws s3 cp data/product_sales.csv s3://${DATA_BUCKET}/product_sales/
+aws s3 cp ../data/product_sales.csv s3://${DATA_BUCKET}/product_sales/
 ```
 
-### 4. Run Queries in Athena
+#### 4. Run Queries in Athena
+
+**Option 1: AWS Console**
 
 1. Open the [AWS Athena Console](https://console.aws.amazon.com/athena/)
 2. Select the workgroup created by Terraform
-3. Run the queries from the `queries/` directory
+3. Run the queries from the `sql/examples/` directory
 4. Compare the results
+
+**Option 2: Using AWS CLI**
+
+```bash
+# Use the run-query.sh script (recommended)
+./scripts/run-query.sh
+
+# Or manually with AWS CLI
+cd terraform
+DATABASE=$(terraform output -raw glue_database_name)
+WORKGROUP=$(terraform output -raw athena_workgroup_name)
+RESULTS_BUCKET=$(terraform output -raw athena_results_bucket_name)
+
+aws athena start-query-execution \
+    --query-string "$(cat ../sql/examples/02_correct_query.sql)" \
+    --query-execution-context Database="$DATABASE" \
+    --result-configuration OutputLocation="s3://${RESULTS_BUCKET}/query-results/" \
+    --work-group "$WORKGROUP"
+```
 
 ## 🔬 Understanding the Queries
 
 ### Query 1: Incorrect (Excludes Zero-Sale Products)
 
-**File**: `queries/01_incorrect_query.sql`
+**File**: `sql/examples/01_incorrect_query.sql` (also in `queries/01_incorrect_query.sql`)
 
 **Problem**: Uses `WHERE quantity_sold > 0`, which filters out rows *before* aggregation.
 
@@ -175,7 +316,7 @@ aws s3 cp data/product_sales.csv s3://${DATA_BUCKET}/product_sales/
 
 ### Query 2: Correct (Includes All Products)
 
-**File**: `queries/02_correct_query.sql`
+**File**: `sql/examples/02_correct_query.sql` (also in `queries/02_correct_query.sql`)
 
 **Solution**: Uses `HAVING` clause to filter *after* aggregation, ensuring all products appear in results.
 
@@ -183,11 +324,68 @@ aws s3 cp data/product_sales.csv s3://${DATA_BUCKET}/product_sales/
 
 ### Query 3: Alternative Correct Approach
 
-**File**: `queries/03_alternative_correct_query.sql`
+**File**: `sql/examples/03_alternative_correct_query.sql` (also in `queries/03_alternative_correct_query.sql`)
 
 **Solution**: Uses a CTE to separate filtering logic from aggregation.
 
 **Benefit**: Cleaner code structure and easier to understand.
+
+### Query 4: View All Products
+
+**File**: `sql/examples/04_all_products_query.sql` (also in `queries/04_all_products_query.sql`)
+
+**Purpose**: Shows raw data to verify which products have zero-sale transactions.
+
+## 🆕 NEW: Reusable SQL Templates
+
+The `sql/templates/` directory contains customizable query templates:
+
+### 1. Sales Aggregation Template
+
+**File**: `sql/templates/sales_aggregation_template.sql`
+
+Customize for any sales aggregation scenario:
+- Product performance summaries
+- Revenue analysis
+- Time-filtered aggregations
+- Conditional metrics
+
+### 2. Time-Based Analysis Template
+
+**File**: `sql/templates/time_based_analysis_template.sql`
+
+Analyze trends by:
+- Daily, weekly, monthly, quarterly, or yearly periods
+- Year-over-year comparisons
+- Seasonal patterns
+
+### 3. Product Ranking Template
+
+**File**: `sql/templates/product_ranking_template.sql`
+
+Identify top/bottom performers:
+- Best sellers by revenue or quantity
+- Worst performers needing attention
+- Products with zero sales
+
+**Usage Example**:
+
+```bash
+# Copy a template
+cp sql/templates/sales_aggregation_template.sql my_analysis.sql
+
+# Edit to replace placeholders
+# {database_name} → your_database
+# {table_name} → your_table
+# {start_date} → 2024-01-01
+
+# Run with the script
+./scripts/run-query.sh
+# Select "Custom query file"
+# Enter: my_analysis.sql
+```
+
+See [sql/README.md](sql/README.md) for complete documentation.
 
 ### Query 4: View All Products
 
@@ -337,9 +535,24 @@ product_id | product_name      | total_quantity | total_revenue
 
 ### Documentation in This Repo
 
+#### Core Documentation
 - [`docs/dea_c01_best_practices.md`](docs/dea_c01_best_practices.md) - Comprehensive Athena SQL best practices
 - [`docs/sql_evaluation_order.md`](docs/sql_evaluation_order.md) - Detailed explanation of SQL query evaluation
 - [`docs/expected_outputs.md`](docs/expected_outputs.md) - Expected results for each query
+
+#### NEW: Module Documentation
+- [`terraform/README.md`](terraform/README.md) - Terraform modules documentation and usage
+- [`terraform/modules/s3/README.md`](terraform/modules/s3/README.md) - S3 bucket module
+- [`terraform/modules/glue/README.md`](terraform/modules/glue/README.md) - Glue catalog module
+- [`terraform/modules/athena/README.md`](terraform/modules/athena/README.md) - Athena workgroup module
+
+#### NEW: SQL Library
+- [`sql/README.md`](sql/README.md) - Complete SQL library documentation
+- [`sql/common/functions.sql`](sql/common/functions.sql) - Common SQL functions reference
+- [`sql/common/aggregation_patterns.sql`](sql/common/aggregation_patterns.sql) - Aggregation patterns
+
+#### NEW: Automation Scripts
+- [`scripts/README.md`](scripts/README.md) - Scripts documentation and usage
 
 ### External Resources
 
@@ -376,12 +589,69 @@ To avoid ongoing AWS charges:
 
 ```bash
 # Remove all Terraform-managed resources
+## 🧹 Cleanup
+
+To avoid ongoing AWS charges, destroy all resources when done.
+
+### Using the Cleanup Script (Recommended)
+
+```bash
+./scripts/cleanup.sh
+```
+
+The script will:
+- Warn about destructive operation
+- Empty S3 buckets automatically
+- Destroy all Terraform resources
+- Require explicit confirmation
+
+### Manual Cleanup
+
+```bash
+# Navigate to Terraform directory
+cd terraform
+
+# Empty S3 buckets first (required)
+DATA_BUCKET=$(terraform output -raw data_bucket_name)
+RESULTS_BUCKET=$(terraform output -raw athena_results_bucket_name)
+
+aws s3 rm "s3://${DATA_BUCKET}" --recursive
+aws s3 rm "s3://${RESULTS_BUCKET}" --recursive
+
+# Destroy infrastructure
 terraform destroy
 
 # Confirm deletion when prompted
 ```
 
 **Note**: This will delete the S3 buckets and all data.
+
+---
+
+## 🎯 Key Features of This Repository
+
+### ✅ Modular Architecture
+- **Reusable Terraform modules** for S3, Glue, and Athena
+- **Separation of concerns** with clear module boundaries
+- **Easy to customize** and extend for your own projects
+
+### ✅ Organized SQL Library
+- **Example queries** demonstrating correct and incorrect patterns
+- **Reusable templates** for common analytics scenarios
+- **Pattern library** with best practices
+- **Clear documentation** for each component
+
+### ✅ Automation Scripts
+- **One-command deployment** with validation
+- **Automated data upload** and verification
+- **Query execution** with formatted results
+- **Safe cleanup** with confirmation prompts
+
+### ✅ Educational Focus
+- **Comprehensive documentation** aligned with DEA-C01 exam
+- **Clear explanations** of SQL evaluation order
+- **Best practices** for Athena query optimization
+- **Real-world examples** with practical applications
 
 ---
 
