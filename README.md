@@ -2,25 +2,57 @@
 
 This repository demonstrates how to troubleshoot Amazon Athena SQL queries to ensure correct aggregation results. It focuses on handling date-based filters, grouping logic, and edge cases where products with zero sales must be included in query results, following AWS Certified Data Analytics - Specialty (DEA-C01) exam best practices.
 
-## 🆕 NEW: Maximum Modularization & Reusability
+## 🚀 NEW: Maximum Modularization & Terraform Excellence
 
-This repository has been completely reorganized for **maximum code reusability and structure**:
+This repository now features **enterprise-grade modular architecture** with maximum reusability:
 
-- ✅ **Modular Terraform Infrastructure** - 3 reusable modules (S3, Glue, Athena)
-- ✅ **Organized SQL Library** - Templates, examples, and common patterns
-- ✅ **Automation Scripts** - One-command deployment and management
-- ✅ **Comprehensive Documentation** - 12 documentation files with detailed guides
-- ✅ **Backward Compatible** - Legacy structure still supported
+### 🎯 What's New
 
-**Quick Start with New Features:**
+#### 8 Production-Ready Terraform Modules
+- ✅ **Core Modules** - S3, Glue, Athena with best practices
+- ✅ **Advanced Modules** - S3 Lifecycle, CloudWatch Monitoring, Glue Crawler, IAM Security
+- ✅ **Composite Module** - Complete data lake in one module
+
+#### Environment-Specific Configurations
+- ✅ **Dev Environment** - Cost-optimized for development
+- ✅ **Prod Environment** - Full monitoring, security, compliance
+- ✅ **Example Configs** - Quick-start templates
+
+#### Comprehensive Documentation
+- ✅ **45+ New Files** - Modules, environments, examples
+- ✅ **20+ READMEs** - Detailed usage guides
+- ✅ **Architecture Docs** - Complete system design
+- ✅ **Migration Guide** - Step-by-step upgrade path
+
+**Quick Start - Choose Your Path:**
+
+**Path 1: Use Composite Module (Easiest)**
 ```bash
-./scripts/deploy.sh        # Deploy with modular infrastructure
-./scripts/upload-data.sh   # Upload sample data
-./scripts/run-query.sh     # Execute queries interactively
-./scripts/cleanup.sh       # Clean up resources
+cd environments/dev
+terraform init
+terraform apply
 ```
 
-See [MIGRATION.md](MIGRATION.md) for migration guide and [QUICK_REFERENCE.md](QUICK_REFERENCE.md) for quick reference.
+**Path 2: Use Automation Scripts**
+```bash
+./scripts/deploy.sh        # Deploy infrastructure
+./scripts/upload-data.sh   # Upload sample data
+./scripts/run-query.sh     # Execute queries
+```
+
+**Path 3: Custom Configuration**
+```bash
+cp -r environments/examples/basic-setup ./my-project
+cd my-project
+# Edit configuration
+terraform init && terraform apply
+```
+
+📚 **Essential Documentation:**
+- [📐 Architecture Overview](ARCHITECTURE.md) - System design and patterns
+- [🔄 Migration Guide](MIGRATION_GUIDE.md) - Upgrade from legacy structure
+- [📦 Module Library](terraform/modules/README.md) - All 8 modules documented
+- [🌍 Environment Guide](environments/README.md) - Dev/Prod configurations
 
 ---
 
@@ -109,60 +141,97 @@ GROUP BY product_id, product_name;
 ```
 .
 ├── README.md                           # This file
+├── ARCHITECTURE.md                     # 🆕 Complete architecture documentation
+├── MIGRATION_GUIDE.md                  # 🆕 Legacy to modular migration guide
+├── QUICK_REFERENCE.md                  # Quick reference guide
+│
 ├── data/
-│   └── product_sales.csv               # Sample sales data with zero-sale products
-├── docs/                               # Documentation
-│   ├── dea_c01_best_practices.md       # Comprehensive Athena best practices
+│   └── product_sales.csv               # Sample sales data
+│
+├── docs/                               # Learning documentation
+│   ├── dea_c01_best_practices.md       # Athena best practices
 │   ├── expected_outputs.md             # Expected query results
-│   └── sql_evaluation_order.md         # Detailed SQL evaluation order explanation
-├── queries/                            # Legacy queries (for backward compatibility)
-│   ├── 01_incorrect_query.sql          # Demonstrates the common mistake
-│   ├── 02_correct_query.sql            # Fixed version using HAVING clause
-│   ├── 03_alternative_correct_query.sql # Alternative solution using CTE
-│   └── 04_all_products_query.sql       # Query to view all products
-├── sql/                                # NEW: Organized SQL library
-│   ├── README.md                       # SQL library documentation
-│   ├── examples/                       # Example queries (same as queries/ above)
-│   ├── templates/                      # Reusable query templates
-│   │   ├── sales_aggregation_template.sql
-│   │   ├── time_based_analysis_template.sql
-│   │   └── product_ranking_template.sql
-│   └── common/                         # Reusable SQL patterns
-│       ├── functions.sql               # Common functions and patterns
-│       └── aggregation_patterns.sql    # Aggregation best practices
-├── scripts/                            # NEW: Automation scripts
-│   ├── README.md                       # Scripts documentation
-│   ├── deploy.sh                       # Deploy infrastructure
-│   ├── upload-data.sh                  # Upload sample data
-│   ├── run-query.sh                    # Execute queries in Athena
-│   └── cleanup.sh                      # Destroy resources
-├── terraform/                          # NEW: Modular Terraform infrastructure
-│   ├── README.md                       # Terraform documentation
-│   ├── main.tf                         # Legacy monolithic configuration
-│   ├── main-modular.tf                 # NEW: Modular configuration (recommended)
-│   ├── variables.tf                    # Input variables
-│   ├── outputs.tf                      # Legacy outputs
-│   ├── outputs-modular.tf              # NEW: Modular outputs
-│   └── modules/                        # Reusable Terraform modules
-│       ├── s3/                         # S3 bucket module
-│       │   ├── main.tf
-│       │   ├── variables.tf
-│       │   ├── outputs.tf
-│       │   └── README.md
-│       ├── glue/                       # Glue catalog module
-│       │   ├── main.tf
-│       │   ├── variables.tf
-│       │   ├── outputs.tf
-│       │   └── README.md
-│       └── athena/                     # Athena workgroup module
+│   └── sql_evaluation_order.md         # SQL evaluation order
+│
+├── sql/                                # SQL library
+│   ├── README.md                       # SQL documentation
+│   ├── examples/                       # Example queries
+│   ├── templates/                      # Reusable templates
+│   └── common/                         # Common patterns
+│
+├── scripts/                            # Automation scripts
+│   ├── README.md
+│   ├── deploy.sh
+│   ├── upload-data.sh
+│   ├── run-query.sh
+│   └── cleanup.sh
+│
+├── terraform/                          # 🆕 Enhanced modular structure
+│   ├── README.md                       # Terraform overview
+│   ├── main.tf                         # Legacy (backward compatibility)
+│   ├── main-modular.tf                 # Modular configuration
+│   └── modules/                        # 🆕 8 Production-ready modules
+│       ├── README.md                   # Module selection guide
+│       │
+│       ├── s3/                         # Core: S3 bucket with security
+│       ├── glue/                       # Core: Data catalog
+│       ├── athena/                     # Core: Query engine
+│       │
+│       ├── s3-lifecycle/               # 🆕 Cost optimization
+│       ├── cloudwatch-athena/          # 🆕 Monitoring & alerts
+│       ├── glue-crawler/               # 🆕 Schema discovery
+│       ├── iam-athena-user/            # 🆕 Access management
+│       │
+│       └── data-lake-foundation/       # 🆕 Complete data lake
+│           ├── main.tf                 # Composite module
+│           ├── variables.tf            # 40+ configuration options
+│           ├── outputs.tf
+│           └── README.md               # Comprehensive guide
+│
+├── environments/                       # 🆕 Environment-specific configs
+│   ├── README.md                       # Environment comparison
+│   │
+│   ├── dev/                            # Development environment
+│   │   ├── main.tf                     # Dev settings (cost-optimized)
+│   │   ├── variables.tf
+│   │   ├── outputs.tf
+│   │   └── README.md
+│   │
+│   ├── prod/                           # Production environment
+│   │   ├── main.tf                     # Prod settings (full monitoring)
+│   │   ├── variables.tf
+│   │   ├── outputs.tf
+│   │   └── README.md
+│   │
+│   └── examples/                       # Example configurations
+│       ├── README.md
+│       └── basic-setup/                # Minimal quick-start
 │           ├── main.tf
 │           ├── variables.tf
 │           ├── outputs.tf
+│           ├── terraform.tfvars.example
 │           └── README.md
-├── main.tf                             # Root-level Terraform (legacy, will be deprecated)
-├── variables.tf                        # Root-level variables (legacy)
-└── outputs.tf                          # Root-level outputs (legacy)
+│
+├── queries/                            # Legacy queries (backward compatibility)
+│   ├── 01_incorrect_query.sql
+│   ├── 02_correct_query.sql
+│   ├── 03_alternative_correct_query.sql
+│   └── 04_all_products_query.sql
+│
+├── main.tf                             # Legacy root (backward compatibility)
+├── variables.tf                        # Legacy root
+└── outputs.tf                          # Legacy root
 ```
+
+### 🎯 Key Directories
+
+| Directory | Purpose | Key Features |
+|-----------|---------|--------------|
+| **terraform/modules/** | 8 reusable modules | Core + Advanced + Composite |
+| **environments/** | Environment configs | Dev, Prod, Examples |
+| **sql/** | SQL library | Templates, Examples, Patterns |
+| **scripts/** | Automation | Deploy, Upload, Query, Cleanup |
+| **docs/** | Learning | Best practices, Guides |
 
 ### NEW: Enhanced Structure
 
