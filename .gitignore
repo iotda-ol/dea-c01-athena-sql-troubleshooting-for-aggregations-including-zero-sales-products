@@ -5,6 +5,8 @@
 .terraform.lock.hcl
 terraform.tfvars
 *.tfvars
+tfplan
+*.tfplan
 
 # OS
 .DS_Store
@@ -20,3 +22,12 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+/tmp/
+
+# Script outputs
+scripts/.terraform-outputs.json
+*.log
+
+# Custom queries (user-generated)
+my_*.sql
+custom_*.sql
