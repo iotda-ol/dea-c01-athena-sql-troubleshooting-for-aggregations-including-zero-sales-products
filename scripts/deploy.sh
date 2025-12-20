@@ -73,6 +73,19 @@ restore_backups() {
 
 if [ "$CONFIG_CHOICE" = "2" ]; then
     echo -e "${GREEN}Using modular configuration${NC}"
+    
+    # Check if modular files exist
+    if [ ! -f "main-modular.tf" ]; then
+        echo -e "${RED}Error: main-modular.tf not found${NC}"
+        echo "Make sure you're in the terraform/ directory"
+        exit 1
+    fi
+    if [ ! -f "outputs-modular.tf" ]; then
+        echo -e "${RED}Error: outputs-modular.tf not found${NC}"
+        echo "Make sure you're in the terraform/ directory"
+        exit 1
+    fi
+    
     # Backup existing files if they exist
     if [ -f "main.tf" ]; then
         mv main.tf main-legacy-backup.tf
@@ -80,6 +93,7 @@ if [ "$CONFIG_CHOICE" = "2" ]; then
     if [ -f "outputs.tf" ]; then
         mv outputs.tf outputs-legacy-backup.tf
     fi
+    
     # Use modular files
     cp main-modular.tf main.tf
     cp outputs-modular.tf outputs.tf

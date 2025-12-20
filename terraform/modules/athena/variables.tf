@@ -42,6 +42,11 @@ variable "engine_version" {
   description = "Athena engine version. Valid values: 'Athena engine version 2', 'Athena engine version 3', or 'AUTO'"
   type        = string
   default     = null
+
+  validation {
+    condition     = var.engine_version == null || can(regex("^(AUTO|Athena engine version [23])$", var.engine_version))
+    error_message = "The engine_version must be either 'AUTO', 'Athena engine version 2', or 'Athena engine version 3'."
+  }
 }
 
 variable "tags" {

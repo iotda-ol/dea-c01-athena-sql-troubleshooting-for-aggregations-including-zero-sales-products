@@ -61,9 +61,13 @@ echo ""
 echo -e "${YELLOW}Uploading product_sales.csv to S3...${NC}"
 S3_PATH="s3://${DATA_BUCKET}/product_sales/"
 
+# Temporarily disable exit on error to handle upload failures gracefully
+set +e
 # Capture both stdout and stderr, and the exit code
 UPLOAD_OUTPUT=$(aws s3 cp "${DATA_FILE}" "${S3_PATH}" 2>&1)
 UPLOAD_EXIT_CODE=$?
+# Re-enable exit on error
+set -e
 
 if [ $UPLOAD_EXIT_CODE -eq 0 ]; then
     echo -e "${GREEN}✓ Data uploaded successfully to ${S3_PATH}${NC}"

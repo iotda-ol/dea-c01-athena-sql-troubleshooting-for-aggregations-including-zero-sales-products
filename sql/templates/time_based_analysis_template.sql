@@ -46,6 +46,11 @@ FROM
     
 WHERE 
     -- Filter to relevant time period
+    -- NOTE: For better performance with partitioned tables, use partition columns directly:
+    -- WHERE year = 2024 AND month BETWEEN 1 AND 12  (if table is partitioned by year/month)
+    -- This enables partition pruning and scans less data.
+    -- 
+    -- For non-partitioned tables, use date casting:
     CAST(sale_date AS DATE) >= DATE '{start_date}'
     AND CAST(sale_date AS DATE) <= DATE '{end_date}'
     
