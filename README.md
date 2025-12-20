@@ -224,21 +224,24 @@ Understanding how SQL evaluates queries is critical:
 
 ### Date Filtering Best Practices
 
-**❌ Avoid** (filters out data):
+**❌ Avoid** (excludes products with only zero sales):
 ```sql
 WHERE YEAR(CAST(sale_date AS DATE)) = 2024
-  AND quantity_sold > 0
+  AND quantity_sold > 0  -- This is the problem: filters out zero-sale records
 ```
 
-**✅ Prefer** (includes all data):
+**✅ Prefer** (includes products with zero sales):
 ```sql
 GROUP BY YEAR(CAST(sale_date AS DATE))
 HAVING YEAR(CAST(sale_date AS DATE)) = 2024
+-- No quantity_sold filter, so zero-sale products are included
 ```
 
-**⚡ Best for Performance** (if partitioned):
+**⚡ Best for Performance** (if table is partitioned by year):
 ```sql
-WHERE year = 2024  -- Uses partition pruning
+WHERE year = 2024  -- Uses partition pruning, no quantity filter
+GROUP BY product_id
+-- Includes all products for 2024, including those with zero sales
 ```
 
 ## 📊 DEA-C01 Exam Relevance
