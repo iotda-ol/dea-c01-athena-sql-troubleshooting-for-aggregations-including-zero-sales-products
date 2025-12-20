@@ -15,7 +15,7 @@ resource "aws_athena_workgroup" "workgroup" {
         for_each = var.encryption_option != null ? [1] : []
         content {
           encryption_option = var.encryption_option
-          kms_key           = var.kms_key_arn
+          kms_key           = contains(["SSE_KMS", "CSE_KMS"], var.encryption_option) ? var.kms_key_arn : null
         }
       }
     }

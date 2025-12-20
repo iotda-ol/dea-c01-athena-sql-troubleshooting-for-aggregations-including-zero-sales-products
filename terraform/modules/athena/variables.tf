@@ -39,7 +39,7 @@ variable "kms_key_arn" {
 }
 
 variable "engine_version" {
-  description = "Athena engine version (e.g., 'Athena engine version 3')"
+  description = "Athena engine version. Valid values: 'Athena engine version 2', 'Athena engine version 3', or 'AUTO'"
   type        = string
   default     = null
 }

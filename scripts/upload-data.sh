@@ -61,12 +61,22 @@ echo ""
 echo -e "${YELLOW}Uploading product_sales.csv to S3...${NC}"
 S3_PATH="s3://${DATA_BUCKET}/product_sales/"
 
-aws s3 cp "${DATA_FILE}" "${S3_PATH}"
+# Capture both stdout and stderr, and the exit code
+UPLOAD_OUTPUT=$(aws s3 cp "${DATA_FILE}" "${S3_PATH}" 2>&1)
+UPLOAD_EXIT_CODE=$?
 
-if [ $? -eq 0 ]; then
+if [ $UPLOAD_EXIT_CODE -eq 0 ]; then
     echo -e "${GREEN}✓ Data uploaded successfully to ${S3_PATH}${NC}"
 else
     echo -e "${RED}Error: Failed to upload data${NC}"
+    echo -e "${RED}Exit code: ${UPLOAD_EXIT_CODE}${NC}"
+    echo -e "${RED}Error details: ${UPLOAD_OUTPUT}${NC}"
+    echo ""
+    echo -e "${YELLOW}Common issues:${NC}"
+    echo "- Bucket does not exist or was not created properly"
+    echo "- AWS credentials don't have S3 write permissions"
+    echo "- Network connectivity issues"
+    echo "- Bucket in different region than configured"
     exit 1
 fi
 

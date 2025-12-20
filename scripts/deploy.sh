@@ -59,6 +59,18 @@ echo "2. Modular (main-modular.tf - recommended)"
 read -p "Enter choice [1 or 2] (default: 2): " CONFIG_CHOICE
 CONFIG_CHOICE=${CONFIG_CHOICE:-2}
 
+# Function to restore backups on failure
+restore_backups() {
+    echo -e "${YELLOW}Restoring backup files...${NC}"
+    if [ -f "main-legacy-backup.tf" ]; then
+        mv main-legacy-backup.tf main.tf
+    fi
+    if [ -f "outputs-legacy-backup.tf" ]; then
+        mv outputs-legacy-backup.tf outputs.tf
+    fi
+    echo -e "${GREEN}✓ Backup files restored${NC}"
+}
+
 if [ "$CONFIG_CHOICE" = "2" ]; then
     echo -e "${GREEN}Using modular configuration${NC}"
     # Backup existing files if they exist
@@ -79,20 +91,38 @@ echo ""
 
 # Initialize Terraform
 echo -e "${YELLOW}Initializing Terraform...${NC}"
-terraform init
+if ! terraform init; then
+    echo -e "${RED}Failed to initialize Terraform${NC}"
+    if [ "$CONFIG_CHOICE" = "2" ]; then
+        restore_backups
+    fi
+    exit 1
+fi
 echo -e "${GREEN}✓ Terraform initialized${NC}"
 echo ""
 
 # Format and validate
 echo -e "${YELLOW}Formatting and validating Terraform code...${NC}"
 terraform fmt -recursive
-terraform validate
+if ! terraform validate; then
+    echo -e "${RED}Terraform validation failed${NC}"
+    if [ "$CONFIG_CHOICE" = "2" ]; then
+        restore_backups
+    fi
+    exit 1
+fi
 echo -e "${GREEN}✓ Terraform code validated${NC}"
 echo ""
 
 # Plan
 echo -e "${YELLOW}Creating Terraform plan...${NC}"
-terraform plan -out=tfplan
+if ! terraform plan -out=tfplan; then
+    echo -e "${RED}Terraform plan failed${NC}"
+    if [ "$CONFIG_CHOICE" = "2" ]; then
+        restore_backups
+    fi
+    exit 1
+fi
 echo -e "${GREEN}✓ Terraform plan created${NC}"
 echo ""
 
@@ -103,12 +133,21 @@ read -p "Type 'yes' to apply: " CONFIRM
 if [ "$CONFIRM" != "yes" ]; then
     echo -e "${RED}Deployment cancelled${NC}"
     rm -f tfplan
+    if [ "$CONFIG_CHOICE" = "2" ]; then
+        restore_backups
+    fi
     exit 0
 fi
 
 # Apply
 echo -e "${YELLOW}Applying Terraform configuration...${NC}"
-terraform apply tfplan
+if ! terraform apply tfplan; then
+    echo -e "${RED}Terraform apply failed${NC}"
+    if [ "$CONFIG_CHOICE" = "2" ]; then
+        restore_backups
+    fi
+    exit 1
+fi
 rm -f tfplan
 echo -e "${GREEN}✓ Infrastructure deployed successfully!${NC}"
 echo ""
