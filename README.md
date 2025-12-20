@@ -2,6 +2,28 @@
 
 This repository demonstrates how to troubleshoot Amazon Athena SQL queries to ensure correct aggregation results. It focuses on handling date-based filters, grouping logic, and edge cases where products with zero sales must be included in query results, following AWS Certified Data Analytics - Specialty (DEA-C01) exam best practices.
 
+## 🆕 NEW: Maximum Modularization & Reusability
+
+This repository has been completely reorganized for **maximum code reusability and structure**:
+
+- ✅ **Modular Terraform Infrastructure** - 3 reusable modules (S3, Glue, Athena)
+- ✅ **Organized SQL Library** - Templates, examples, and common patterns
+- ✅ **Automation Scripts** - One-command deployment and management
+- ✅ **Comprehensive Documentation** - 12 documentation files with detailed guides
+- ✅ **Backward Compatible** - Legacy structure still supported
+
+**Quick Start with New Features:**
+```bash
+./scripts/deploy.sh        # Deploy with modular infrastructure
+./scripts/upload-data.sh   # Upload sample data
+./scripts/run-query.sh     # Execute queries interactively
+./scripts/cleanup.sh       # Clean up resources
+```
+
+See [MIGRATION.md](MIGRATION.md) for migration guide and [QUICK_REFERENCE.md](QUICK_REFERENCE.md) for quick reference.
+
+---
+
 ## 📋 Table of Contents
 
 - [Overview](#overview)
